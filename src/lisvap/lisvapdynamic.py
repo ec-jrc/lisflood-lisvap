@@ -23,6 +23,8 @@ import cftime
 
 from .utils.operators import exp, maximum, cos, sin, ifthenelse, asin, acos, scalar, cover, tan, sqr, sqrt, abs
 from .utils import LisSettings, TimeProfiler, DynamicModel
+from . import kernels
+from .kernels.inputs import build_flags, build_static_inputs, build_step_inputs
 
 
 class LisvapModelDyn(DynamicModel):
@@ -41,6 +43,9 @@ class LisvapModelDyn(DynamicModel):
         self.ETRef = None
         self.ESRef = None
         self.EWRef = None
+        # Kernel inputs: static ones are built once per run (lazily, at the first step)
+        self.static_inputs = None
+        self.kernel_flags = None
 
     def int_solar_height_main(self, day_length, declin):
         """
@@ -186,13 +191,9 @@ class LisvapModelDyn(DynamicModel):
         """ Here it starts with meteorological modules:
         """
 
-        # Check if Hargreaves method should be used instead of Penman-Monteith
-        if settings.get_option('useHargreaves'):
-            # Use Hargreaves equation (simpler, only needs temperature data)
-            self.evapotranspiration_using_hargreaves()
-        else:
-            # Use Penman-Monteith equation (full method)
-            self.evapotranspiration_using_penman_monteith()
+        # Hargreaves or Penman-Monteith, computed by the selected backend (NumPy or Numba).
+        # Inputs are built on the main thread; outputs are written only after the kernel returns.
+        self.compute_reference_evaporation()
 
         # ************************************************************
         # ***** WRITING RESULTS: TIME SERIES AND MAPS ****************
@@ -202,103 +203,14 @@ class LisvapModelDyn(DynamicModel):
         tp.timemeasure('All')  # 10 timing after all
 
 
-    def evapotranspiration_using_penman_monteith(self):
+    def compute_reference_evaporation(self):
+        """Calculate ET0, ES0, E0 (Penman-Monteith, or Hargreaves if ``useHargreaves``).
+
+        ``StaticInputs`` are built once per run and ``StepInputs`` at every step, both on the
+        main thread. The backend receives plain arrays and scalars only.
         """
-        Calculate ET0, ES0, E0 using Penman-Monteith equation.
-        This method calculates the potential reference evapotranspiration (ET0) for a reference 
-        vegetation canopy, potential evaporation from a bare soil surface (ES0), and potential evaporation 
-        from an open water surface (E0) using the Penman-Monteith equation, which considers both
-        energy and aerodynamic factors.
-        """
-        settings = LisSettings.instance()
-        # difference between daily maximum and minimum temperature [deg C]
-        DeltaT = 0
-        if not settings.get_option('useTAvg'):
-            # difference between daily maximum and minimum temperature [deg C]
-            DeltaT = maximum(self.TMax - self.TMin, 0.0)
-        # empirical constant in windspeed formula
-        # if DeltaT is less than 12 degrees, BU=0.54
-        BU = maximum(0.54 + 0.35 * ((DeltaT - 12) / 4), 0.54)
-
-        # Vapour pressure deficit [mbar]
-        VapPressDef = maximum(self.ESat - self.EAct, 0.0)
-
-        # evaporative demand of reference vegetation canopy [mm/d]
-        EA = 0.26 * VapPressDef * (self.FactorCanopy + BU * self.Wind)
-        # evaporative demand of bare soil surface [mm/d]
-        EASoil = 0.26 * VapPressDef * (self.FactorSoil + BU * self.Wind)
-        # evaporative demand of water surface [mm/d]
-        EAWater = 0.26 * VapPressDef * (self.FactorWater + BU * self.Wind)
-
-        LatHeatVap = self.latent_heat_vaporization()
-
-        if settings.get_option('GLOFAS'):
-            RG = self.Rgd
-            RN = self.Rnl
-        else:
-            if settings.get_option('EFAS'):
-                RG = self.Rgd
-                # It was decided to use only the FAO formula (JRC-5431)
-                # LatHeatVap = self.latent_heat_vaporization(False)
-            elif settings.get_option('CORDEX'):
-                RG = self.Rds
-            radiation_angot = self.angot_radiation()
-            RN = self.net_absorbed_radiation(RG, radiation_angot)
-
-        # psychrometric constant at sea level [mbar/deg C]
-        # Corrected constant, was wrong originally
-        # Psychro0 should be around 0.67 mbar/ deg C
-        Psychro0 = 0.00163 * (self.Press0 / LatHeatVap)
-
-        # Correction for altitude (FAO, http://www.fao.org/docrep/X0490E/x0490e00.htm )
-        # Note that previously some equation from Supit et al was used,
-        # but this produced complete rubbish!
-        Psychro = Psychro0 * ((293 - 0.0065 * self.Dem) / 293) ** 5.26
-
-        # slope of saturated vapour pressure curve [mbar/deg C]
-        Delta = (238.102 * 17.32491 * self.ESat) / ((self.TAvg + 238.102) ** 2)
-
-        # net absorbed radiation of reference vegetation canopy [mm/d]
-        RNA = maximum(((1 - self.AlbedoCanopy) * RG - RN) / (self.MJtoJ * LatHeatVap), 0.0)
-        # net absorbed radiation of bare soil surface
-        RNASoil = maximum(((1 - self.AlbedoSoil) * RG - RN) / (self.MJtoJ * LatHeatVap), 0.0)
-        # net absorbed radiation of water surface
-        RNAWater = maximum(((1 - self.AlbedoWater) * RG - RN) / (self.MJtoJ * LatHeatVap), 0.0)
-
-        # ************************************************************
-        # ***** EA: EVAPORATIVE DEMAND *******************************
-        # ************************************************************
-        # Evaporative demand is calculated for three reference surfaces:
-        # 1. Reference vegetation canopy
-        # 2. Bare soil surface
-        # 3. Open water surface
-
-        # potential reference evapotranspiration rate [mm/day]
-        self.ETRef = ((Delta * RNA) + (Psychro * EA)) / (Delta + Psychro)
-        # potential evaporation rate from a bare soil surface [mm/day]
-        self.ESRef = ((Delta * RNASoil) + (Psychro * EASoil)) / (Delta + Psychro)
-        # potential evaporation rate from water surface [mm/day]
-        self.EWRef = ((Delta * RNAWater) + (Psychro * EAWater)) / (Delta + Psychro)
-
-
-    def evapotranspiration_using_hargreaves(self):
-        """
-        Calculate ET0, ES0, E0 using Hargreaves equation.
-        ET0 = 0.0023 * Ra * (Tmean + 17.8) * sqrt(Tmax - Tmin)
-        
-        For ES0 (bare soil) and E0 (water), we use the same formula but with
-        adjusted coefficients. The original Penman uses different albedo values,
-        but Hargreaves is typically applied uniformly for all surfaces.
-        """
-        tmean = (self.TMax + self.TMin) / 2
-        DeltaT = maximum(self.TMax - self.TMin, 0.0)
-        # Ra = self.extraterrestrial_radiation()  # uses self.Lat and self.calendar_day internally
-        Ra = self.angot_radiation()
-        Ra_mm = Ra * 0.408 / 1e6  # J/m2/day → mm/day
-        # multiply Ra by 0.408 to convert MJ/m2/day to mm/day
-        # Hargreaves coefficient 0.0023 is for reference vegetation (ET0)
-        self.ETRef = 0.0023 * (Ra_mm) * (maximum(tmean + 17.8, 0.0)) * sqrt(DeltaT)
-        # For bare soil (ES0) and water (E0), use same formula
-        # In practice, these could use different coefficients if needed
-        self.ESRef = self.ETRef
-        self.EWRef = self.ETRef
+        if self.static_inputs is None:
+            self.kernel_flags = build_flags(raw_meteo=kernels.raw_meteo_active())
+            self.static_inputs = build_static_inputs(self)
+        step = build_step_inputs(self, self.static_inputs, self.kernel_flags)
+        self.ETRef, self.ESRef, self.EWRef = kernels.compute_et(self.static_inputs, step)

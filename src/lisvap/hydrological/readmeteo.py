@@ -20,6 +20,7 @@ import datetime
 from ..utils.operators import scalar, sqrt, sqr, exp
 from ..utils.readers import readnetcdf
 from ..utils.tools import calendar
+from .. import kernels
 
 
 class ReadMeteo(object):
@@ -34,6 +35,9 @@ class ReadMeteo(object):
         self.var = readmeteo_variable
         self.settings = self.var.settings
         self.splitIO = self.settings.get_option('splitInput')
+        # True when the Numba backend is active: raw TAvg, Tdew/RelH/EAct (or Psurf/Qair) and
+        # Wind/WindU/WindV are handed to the kernel, which derives ESat, EAct and the 2 m wind.
+        self.raw_meteo = False
 
     def read_temperature(self):
         """
@@ -65,7 +69,8 @@ class ReadMeteo(object):
         else:
             self.var.WindU = readnetcdf(self.settings.binding['WindUMaps'], self.var.currentTimeStep(), variable_binding='WindUMaps', splitIO=self.splitIO)
             self.var.WindV = readnetcdf(self.settings.binding['WindVMaps'], self.var.currentTimeStep(), variable_binding='WindVMaps', splitIO=self.splitIO)
-            self.var.Wind = sqrt(sqr(self.var.WindV) + sqr(self.var.WindU))
+            if not self.raw_meteo:
+                self.var.Wind = sqrt(sqr(self.var.WindV) + sqr(self.var.WindU))
 
     def read_vapor_pressure(self):
         """
@@ -76,10 +81,12 @@ class ReadMeteo(object):
             # but provided dew point temperature instead.
             # In that case Eact can be calculated using Goudriaan Formula(1977)
             self.var.Tdew = readnetcdf(self.settings.binding['TDewMaps'], self.var.currentTimeStep(), variable_binding='TDewMaps', splitIO=self.splitIO)
-            self.var.EAct = 6.10588 * exp((17.32491 * self.var.Tdew) / (self.var.Tdew + 238.102))
+            if not self.raw_meteo:
+                self.var.EAct = 6.10588 * exp((17.32491 * self.var.Tdew) / (self.var.Tdew + 238.102))
         elif self.settings.get_option('useRelHumidityMaps'):
             self.var.RelH = readnetcdf(self.settings.binding['RelHMaps'], self.var.currentTimeStep(), variable_binding='RelHMaps', splitIO=self.splitIO)
-            self.var.EAct = (self.var.RelH / 100) * self.var.ESat
+            if not self.raw_meteo:
+                self.var.EAct = (self.var.RelH / 100) * self.var.ESat
         else:
             # actual vapor pressure; has to be in mbar = hPa
             # self.var.EAct = self.var.EAct / 10
@@ -97,6 +104,7 @@ class ReadMeteo(object):
         # ************************************************************
         # ***** READ METEOROLOGICAL DATA *****************************
         # ************************************************************
+        self.raw_meteo = kernels.raw_meteo_active()
         self.read_temperature()
 
         if self.settings.get_option('useHargreaves'):
@@ -110,7 +118,8 @@ class ReadMeteo(object):
         # saturated vapour pressure [mbar]
         # TAvg [deg Celsius]
         # exp is correct (e-power) (Van Der Goot, pers. comm 1999)
-        self.var.ESat = 6.10588 * exp((17.32491 * self.var.TAvg) / (self.var.TAvg + 238.102))
+        if not self.raw_meteo:
+            self.var.ESat = 6.10588 * exp((17.32491 * self.var.TAvg) / (self.var.TAvg + 238.102))
 
         if self.settings.get_option('CORDEX'):
             self.var.Psurf = readnetcdf(self.settings.binding['PSurfMaps'], self.var.currentTimeStep(), variable_binding='PSurfMaps', splitIO=self.splitIO)
@@ -141,6 +150,10 @@ class ReadMeteo(object):
                 # and the ECMWF convention for vertical fluxes is positive downwards
                 # For details see: https://jira.smhi.tds.tieto.com/browse/JRC-6573
                 self.var.Rnl = self.var.Rnl * -1
+
+        if self.raw_meteo:
+            # Numba backend: EAct, ESat and the 10 m -> 2 m wind correction are done in the kernel
+            return
 
         if self.settings.get_option('CORDEX'):
             self.var.EAct = (self.var.Psurf * self.var.Qair) / 62.2

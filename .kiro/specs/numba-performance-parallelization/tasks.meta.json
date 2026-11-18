@@ -1,0 +1,579 @@
+{
+  "pbtResults": {
+    "2.2 Write property test for timing statistics": {
+      "status": "passed",
+      "lastRunTimestamp": 1794829102348
+    },
+    "6.1 Write property test for Singleton uniqueness under concurrent construction": {
+      "status": "passed",
+      "lastRunTimestamp": 1794829141755
+    },
+    "2.3 Write property test for speed-up and target verdict": {
+      "status": "passed",
+      "lastRunTimestamp": 1794829210379
+    },
+    "5.2 Write property test for operator helper equivalence": {
+      "status": "passed",
+      "lastRunTimestamp": 1794829218920
+    },
+    "1.4 Write property test for thread-count resolution": {
+      "status": "passed",
+      "lastRunTimestamp": 1794829927990
+    },
+    "1.5 Write property test for compatibility fallback": {
+      "status": "passed",
+      "lastRunTimestamp": 1794830897187
+    },
+    "2.4 Write property test for slow phase flagging": {
+      "status": "passed",
+      "lastRunTimestamp": 1794830898483
+    },
+    "2.5 Write property test for the step-time gate": {
+      "status": "passed",
+      "lastRunTimestamp": 1794831047807
+    },
+    "5.5 Write property test for thread-count invariance": {
+      "status": "passed",
+      "lastRunTimestamp": 1794831059773
+    },
+    "5.6 Write property test for concurrent kernel invocation": {
+      "status": "passed",
+      "lastRunTimestamp": 1794831066550
+    },
+    "2.6 Write property test for gate value parsing": {
+      "status": "passed",
+      "lastRunTimestamp": 1794837645778
+    },
+    "2.7 Write property test for mismatch reporting": {
+      "status": "passed",
+      "lastRunTimestamp": 1794841372598
+    }
+  },
+  "executionHistory": {
+    "1.1 Create the `kernels` package skeleton and `config.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827485373
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827494463
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829061436
+      }
+    ],
+    "1.2 Align dependency declarations and document usage": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827485677
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827494902
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829061645
+      }
+    ],
+    "1.3 Write property test for backend resolution": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827485994
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829065977
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829173475
+      }
+    ],
+    "1.4 Write property test for thread-count resolution": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827486149
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829180718
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830851563
+      }
+    ],
+    "1.5 Write property test for compatibility fallback": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827486319
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830856397
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831012762
+      }
+    ],
+    "2.1 Implement `src/lisvap/utils/perf.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827486459
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827495405
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829062274
+      }
+    ],
+    "2.2 Write property test for timing statistics": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827486609
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829066083
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829174279
+      }
+    ],
+    "2.3 Write property test for speed-up and target verdict": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827486758
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829180846
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830849474
+      }
+    ],
+    "2.4 Write property test for slow phase flagging": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827486865
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830857435
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831014905
+      }
+    ],
+    "2.5 Write property test for the step-time gate": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487009
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831018086
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837607378
+      }
+    ],
+    "2.6 Write property test for gate value parsing": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487142
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837615000
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794841284493
+      }
+    ],
+    "2.7 Write property test for mismatch reporting": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487246
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794841303533
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794844320255
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487361
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794844327170
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794845320717
+      }
+    ],
+    "4.1 Implement `src/lisvap/kernels/inputs.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487480
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829066607
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829175061
+      }
+    ],
+    "4.2 Implement `src/lisvap/kernels/numpy_backend.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487566
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829181253
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830852368
+      }
+    ],
+    "4.3 Implement the backend selector in `src/lisvap/kernels/__init__.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487678
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830858238
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831013852
+      }
+    ],
+    "4.4 Wire the backend interface into `lisvapdynamic.py` and `readmeteo.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487788
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831018745
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837608173
+      }
+    ],
+    "5.1 Implement scalar helpers in `src/lisvap/kernels/numba_backend.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827487920
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829067408
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829176111
+      }
+    ],
+    "5.2 Write property test for operator helper equivalence": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488046
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829182055
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830850538
+      }
+    ],
+    "5.3 Implement the fused kernels and wrapper in `numba_backend.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488165
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829182674
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830848761
+      }
+    ],
+    "5.4 Write property test for backend equivalence": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488278
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794830859054
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831011734
+      }
+    ],
+    "5.5 Write property test for thread-count invariance": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488389
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831019572
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837608966
+      }
+    ],
+    "5.6 Write property test for concurrent kernel invocation": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488504
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831020365
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837610026
+      }
+    ],
+    "6.1 Write property test for Singleton uniqueness under concurrent construction": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488614
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829067924
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829176915
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488753
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794845336802
+      }
+    ],
+    "8.1 Run the existing suites against both backends": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488878
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837615112
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794841285188
+      }
+    ],
+    "8.2 Write unit and integration tests for fallback, errors, caching and Singleton usage": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827488996
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837615367
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794841286106
+      }
+    ],
+    "8.3 Update the benchmark `tests/test_perf_timestep.py`": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827489115
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794841304313
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794844321213
+      }
+    ],
+    "9. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794827489213
+      },
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794845337603
+      }
+    ],
+    "6. Singleton thread safety": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794829177025
+      }
+    ],
+    "1. Backend configuration and dependency alignment": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794831012878
+      }
+    ],
+    "4. Inputs, NumPy backend and backend selector": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837608346
+      }
+    ],
+    "5. Numba backend": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794837610163
+      }
+    ],
+    "2. Benchmark and profile helpers": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794844320426
+      }
+    ],
+    "8. Integration tests and benchmark": [
+      {
+        "executionId": "a1c3b851-edcd-411b-9ff7-8210b1bac09b",
+        "chatSessionId": "sess_b7371542-703b-4b14-9ec2-1a32f785c331",
+        "timestamp": 1794844321412
+      }
+    ]
+  }
+}

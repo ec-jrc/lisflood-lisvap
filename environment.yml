@@ -180,7 +180,8 @@ dependencies:
   - ncurses=6.5
   - nspr=4.36
   - nss=3.107
-  - numpy=1.24.4
+  - numba=0.68.1
+  - numpy=2.5.4
   - openjpeg=2.5.2
   - openldap=2.6.9
   - openssl=3.5.0
@@ -195,8 +196,8 @@ dependencies:
   - proj=9.5.1
   - pthread-stubs=0.4
   - pulseaudio-client=17.0
-  - python=3.8.20
-  - python_abi=3.8
+  - python=3.15.2
+  - python_abi=3.15
   - qt-main=5.15.15
   - re2=2024.07.02
   - readline=8.2

@@ -255,7 +255,7 @@ report_maps_all: {report_maps_all}
         def _flags(argz):
 
             try:
-                opts, arguments = getopt.getopt(argz, 'qvlcht', list(flags.keys()))
+                opts, arguments = getopt.getopt(argz, 'qvlcht', list(flags.keys()) + ['backend=', 'num-threads='])
             except getopt.GetoptError:
                 usage()
 #                sys.exit(1)
@@ -926,6 +926,9 @@ LisvapPy - Lisvap (Global)
     -v --veryquiet   no output progression is given
     -l --loud        output progression given as time step, date and discharge
     -c --checkfiles  input maps and stack maps are checked, output for each input map BUT no model run
-    -t --printtime   the computation time for hydrological modules are printed\n
+    -t --printtime   the computation time for hydrological modules are printed
+    --backend=NAME   compute backend: numpy or numba (overrides env LISVAP_BACKEND, default numpy)
+    --num-threads=N  threads used by the numba backend, 1 to 1024 (overrides env LISVAP_NUM_THREADS,
+                     default: number of available CPU cores)\n
     """.format(version=__version__, date=__date__, status=__status__, authors=__authors__, maintainers=__maintainers__)
     )

@@ -30,6 +30,7 @@ See the Licence for the specific language governing permissions and limitations 
 """
 
 import datetime
+import getopt
 import sys
 
 from lisvap import __date__, __version__
@@ -37,6 +38,7 @@ from lisvap.utils import LisSettings, TimeProfiler, FileNamesManager, usage
 from lisvap.utils.tools import checkdate, DynamicFrame, date2calendar, get_calendar_configuration
 from lisvap.utils.readers import iter_open_netcdf, clear_input_time_axis_cache
 from lisvap.utils.writers import close_all_netcdf_outputs
+from lisvap.kernels import select_backend_or_exit
 from lisvap.lisvapdynamic import LisvapModelDyn
 from lisvap.lisvapinitial import LisvapModelIni
 
@@ -62,7 +64,29 @@ def setup_calendar(settings=None):
     get_calendar_configuration(nf1, settings)
 
 
-def lisvapexe(settings):
+def parse_backend_args(argv):
+    """Return ``(backend, num_threads)`` from ``--backend=`` / ``--num-threads=`` (None if absent).
+
+    Other flags are ignored here (they are handled by LisSettings).
+    """
+    backend = threads = None
+    try:
+        opts, _ = getopt.getopt(argv, 'qvlcht', ['quiet', 'veryquiet', 'loud', 'checkfiles', 'printtime',
+                                                'backend=', 'num-threads='])
+    except getopt.GetoptError:
+        return backend, threads
+    for name, value in opts:
+        if name == '--backend':
+            backend = value
+        elif name == '--num-threads':
+            threads = value
+    return backend, threads
+
+
+def lisvapexe(settings, backend=None, num_threads=None):
+    # Choose the compute backend before any input is read. Precedence: command line option,
+    # then LISVAP_BACKEND / LISVAP_NUM_THREADS, then the defaults. An invalid value exits non-zero.
+    select_backend_or_exit(backend_option=backend, threads_option=num_threads)
     setup_calendar(settings)
     tp = TimeProfiler()
     step_start = settings.binding['StepStart']
@@ -119,7 +143,8 @@ def main():
     # setting of global flag e.g checking input maps, producing more output information
     if not lissettings.flags['veryquiet'] and not lissettings.flags['quiet']:
         headerinfo()
-    lisvapexe(lissettings)
+    backend, num_threads = parse_backend_args(sys.argv[2:])
+    lisvapexe(lissettings, backend=backend, num_threads=num_threads)
 
 
 if __name__ == "__main__":

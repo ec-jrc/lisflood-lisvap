@@ -153,7 +153,8 @@ class TestOperatorPreservation(object):
 
     # -- scalar --------------------------------------------------------------
     @hyp_settings(max_examples=40, deadline=None,
-                  suppress_health_check=[HealthCheck.data_too_large])
+                  suppress_health_check=[HealthCheck.data_too_large,
+                                         HealthCheck.differing_executors])
     @given(st.data())
     def test_scalar_preserves_values_and_mask(self, data):
         flat, nan_mask = data.draw(self._grid_strategy())
@@ -168,7 +169,8 @@ class TestOperatorPreservation(object):
         assert result.shape == self.shape
         assert_same_values_and_nan(expected, result)
 
-    @hyp_settings(max_examples=25, deadline=None)
+    @hyp_settings(max_examples=25, deadline=None,
+                  suppress_health_check=[HealthCheck.differing_executors])
     @given(value=st.floats(min_value=-500.0, max_value=500.0,
                            allow_nan=False, allow_infinity=False))
     def test_scalar_constant_fills_unmasked_cells(self, value):
@@ -181,7 +183,8 @@ class TestOperatorPreservation(object):
 
     # -- cover ---------------------------------------------------------------
     @hyp_settings(max_examples=40, deadline=None,
-                  suppress_health_check=[HealthCheck.data_too_large])
+                  suppress_health_check=[HealthCheck.data_too_large,
+                                         HealthCheck.differing_executors])
     @given(st.data())
     def test_cover_fills_nan_with_mv(self, data):
         flat, nan_mask = data.draw(self._grid_strategy())
@@ -205,7 +208,8 @@ class TestOperatorPreservation(object):
 
     # -- sqrt ----------------------------------------------------------------
     @hyp_settings(max_examples=40, deadline=None,
-                  suppress_health_check=[HealthCheck.data_too_large])
+                  suppress_health_check=[HealthCheck.data_too_large,
+                                         HealthCheck.differing_executors])
     @given(st.data())
     def test_sqrt_in_and_out_of_domain(self, data):
         # Range spans negatives (out of domain -> NaN) and positives (in domain).
@@ -226,13 +230,15 @@ class TestOperatorPreservation(object):
 
     # -- asin / acos ---------------------------------------------------------
     @hyp_settings(max_examples=40, deadline=None,
-                  suppress_health_check=[HealthCheck.data_too_large])
+                  suppress_health_check=[HealthCheck.data_too_large,
+                                         HealthCheck.differing_executors])
     @given(st.data())
     def test_asin_in_and_out_of_domain(self, data):
         self._check_inverse_trig(data, ops.asin, np.arcsin)
 
     @hyp_settings(max_examples=40, deadline=None,
-                  suppress_health_check=[HealthCheck.data_too_large])
+                  suppress_health_check=[HealthCheck.data_too_large,
+                                         HealthCheck.differing_executors])
     @given(st.data())
     def test_acos_in_and_out_of_domain(self, data):
         self._check_inverse_trig(data, ops.acos, np.arccos)
@@ -260,7 +266,8 @@ class TestOperatorPreservation(object):
 
     # -- maximum -------------------------------------------------------------
     @hyp_settings(max_examples=40, deadline=None,
-                  suppress_health_check=[HealthCheck.data_too_large])
+                  suppress_health_check=[HealthCheck.data_too_large,
+                                         HealthCheck.differing_executors])
     @given(st.data())
     def test_maximum_preserves_values_and_nan(self, data):
         flat_a, nan_a = data.draw(self._grid_strategy())
@@ -277,7 +284,8 @@ class TestOperatorPreservation(object):
 
     # -- ifthenelse (np.where) ----------------------------------------------
     @hyp_settings(max_examples=40, deadline=None,
-                  suppress_health_check=[HealthCheck.data_too_large])
+                  suppress_health_check=[HealthCheck.data_too_large,
+                                         HealthCheck.differing_executors])
     @given(st.data())
     def test_ifthenelse_preserves_values_and_nan(self, data):
         flat_a, nan_a = data.draw(self._grid_strategy())
