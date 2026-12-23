@@ -129,17 +129,17 @@ class LisSettings(metaclass=Singleton):
             'psurfmaps': {'is_temperature': False, 'unit': 'pa', 'defaults': ['n/m2', 'nm-2', 'nm^-2'],
                           'conversions': {'kpa': 1000.0, 'hpa': 100.0, 'mb': 100.0, 'milibar': 100.0, 'b': 100000.0, 'bar': 100000.0, 'psi': 6894.76, 'in.hg': 3386.39}},
             'qairmaps': {'is_temperature': False, 'unit': 'kg/kg', 'defaults': ['kilograms/kilograms'], 'conversions': {'g/kg': 1000.0, 'gr/kg': 1000.0, 'grams/kilograms': 1000.0}},
-            'rgdmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2'],
+            'rgdmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2', 'ws/m^2', 'ws/m2', 'w.s/m^2', 'w.s/m2', 'w*s/m^2', 'w*s/m2'],
                         'conversions': {'j/s/m2': 86400.0, 'w/m2': 86400.0, 'wm-2': 86400.0, 'w/m^2': 86400.0, 'wm^-2': 86400.0}},
-            'rnmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2'],
+            'rnmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2', 'ws/m^2', 'ws/m2', 'w.s/m^2', 'w.s/m2', 'w*s/m^2', 'w*s/m2'],
                         'conversions': {'j/s/m2': 86400.0, 'w/m2': 86400.0, 'wm-2': 86400.0, 'w/m^2': 86400.0, 'wm^-2': 86400.0}},
-            'rdsmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2'],
+            'rdsmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2', 'ws/m^2', 'ws/m2', 'w.s/m^2', 'w.s/m2', 'w*s/m^2', 'w*s/m2'],
                         'conversions': {'j/s/m2': 86400.0, 'w/m2': 86400.0, 'wm-2': 86400.0, 'w/m^2': 86400.0, 'wm^-2': 86400.0}},
-            'rdlmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2'],
+            'rdlmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2', 'ws/m^2', 'ws/m2', 'w.s/m^2', 'w.s/m2', 'w*s/m^2', 'w*s/m2'],
                         'conversions': {'j/s/m2': 86400.0, 'w/m2': 86400.0, 'wm-2': 86400.0, 'w/m^2': 86400.0, 'wm^-2': 86400.0}},
-            'rusmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2'],
+            'rusmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2', 'ws/m^2', 'ws/m2', 'w.s/m^2', 'w.s/m2', 'w*s/m^2', 'w*s/m2'],
                         'conversions': {'j/s/m2': 86400.0, 'w/m2': 86400.0, 'wm-2': 86400.0, 'w/m^2': 86400.0, 'wm^-2': 86400.0}},
-            'rulmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2'],
+            'rulmaps': {'is_temperature': False, 'unit': 'j/m2', 'defaults': ['jm-2', 'j/m^2', 'jm^-2', 'j/m2/d', 'j/m2/day', 'j/d/m2', 'j/day/m2', 'j/m2/24h', 'j/24h/m2', 'ws/m^2', 'ws/m2', 'w.s/m^2', 'w.s/m2', 'w*s/m^2', 'w*s/m2'],
                         'conversions': {'j/s/m2': 86400.0, 'w/m2': 86400.0, 'wm-2': 86400.0, 'w/m^2': 86400.0, 'wm^-2': 86400.0}},
         }
 
@@ -357,7 +357,7 @@ report_maps_all: {report_maps_all}
                 conversion_factor = unit_conversions[var_unit]
                 if settings_conversion_factor is None: # No conversion factor setup yet
                     error_msg += f'{self.issues_list_line_break_identation}It can be converted to [{unit}] using the conversion factor of [{conversion_factor}]'
-                    error_msg += f'{self.issues_list_line_break_identation}Add to the <lfconversions><lfconversions/> section in the settings file:'
+                    error_msg += f'{self.issues_list_line_break_identation}Add to the <lfconversions></lfconversions> section in the settings file:'
                     error_msg += f'{self.issues_list_line_break_identation}    <setconversion name="{variable_binding}" value="{conversion_factor}"/>'
                 elif conversion_factor != settings_conversion_factor: # Conversion factor is setup but is wrong
                     error_msg += f'{self.issues_list_line_break_identation}Found in settings an eventually wrong conversion factor of {settings_conversion_factor}'
@@ -368,11 +368,11 @@ report_maps_all: {report_maps_all}
             else: # Unknown units or no conversion factor defined for these units
                 if settings_conversion_factor is None: # No conversion factor setup yet
                     error_msg += f'{self.issues_list_line_break_identation}If you are sure this file is correct and want to ignore this validation, please'
-                    error_msg += f' setup a conversion factor of 1 for this variable.'
-                    error_msg += f'{self.issues_list_line_break_identation}Add to the <lfconversions><lfconversions/> section in the settings file:'
+                    error_msg += f' setup a conversion factor of 1.0 for this variable.'
+                    error_msg += f'{self.issues_list_line_break_identation}Add to the <lfconversions></lfconversions> section in the settings file:'
                     error_msg += f'{self.issues_list_line_break_identation}    <setconversion name="{variable_binding}" value="1"/>'
                 elif settings_conversion_factor == 1:
-                    # Conversion factor exists and is equal to 1 which means no conversion will be applied and lisvap can proceed 
+                    # Conversion factor exists and is equal to 1.0 which means no conversion will be applied and lisvap can proceed 
                     return True, ''
                 return False, error_msg
         return False, f'ERROR: No file was found for variable {variable_binding} to validate the units.'
